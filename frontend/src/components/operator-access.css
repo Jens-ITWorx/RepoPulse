@@ -1,0 +1,19 @@
+.operator-trigger { white-space: nowrap; }
+.operator-dialog {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 1.4rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+}
+.operator-dialog::backdrop { background: rgb(5 6 9 / 74%); }
+.operator-dialog form { display: grid; gap: .7rem; }
+.operator-dialog p { color: var(--text-2); font-size: .9rem; margin: 0 0 .4rem; }
+.operator-dialog label { font-size: .85rem; font-weight: 600; }
+.operator-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: .5rem; }
+@media (max-width: 720px) {
+  .operator-trigger span { display: none; }
+  .operator-trigger { padding-inline: .55rem; }
+}

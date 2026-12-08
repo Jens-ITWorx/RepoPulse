@@ -1,0 +1,9 @@
+{
+  "name": "RepoPulse — Repository Intelligence",
+  "short_name": "RepoPulse",
+  "description": "Portfolio-level repository intelligence from deterministic scans.",
+  "display": "standalone",
+  "background_color": "#07111c",
+  "theme_color": "#0d2130",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
