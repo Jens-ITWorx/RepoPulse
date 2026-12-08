@@ -1,41 +1,39 @@
 # RepoPulse
 
-**Explain repository health, maintenance risk and release readiness from local, deterministic evidence.**
+**See which Gitea repositories need attention and what to fix first.**
 
-RepoPulse is a self-hosted Gitea repository intelligence dashboard. It scans exact revisions, keeps findings and history, and helps prioritize the next maintenance action. Source code is analyzed locally without sending it to an external model.
+RepoPulse is a self-hosted dashboard for repository health and release readiness. It inspects exact Git revisions, explains each finding and keeps scan history so you can see what changed after a fix. Analysis runs locally with deterministic rules.
 
-```mermaid
-flowchart LR
-  A[Gitea catalog / local path] --> B[Exact revision acquisition]
-  B --> C[Bounded deterministic scan]
-  C --> D[Findings and explainable scores]
-  D --> E[Portfolio / remediation / history]
-```
-
-## Capabilities
-
-- Read-only Gitea repository discovery, default-branch reconciliation and optional signed push webhooks.
-- Durable SQLite job queue, revision deduplication, lease recovery and detached scan worktrees.
-- Repository portfolio, triage, quick switch, architecture, hotspots, findings and history views.
-- Language/LOC inventory, test/CI signals, dependency and lockfile analysis across common ecosystems.
-- TODO debt, bounded churn, local import graphs and explainable hotspot ranking.
-- Redacted credential-assignment warnings and backend-owned remediation guidance.
-- Transparent scan budgets and truncation metadata instead of overstating scan coverage.
-- Accepted-risk policies, release gates, finding deltas and standalone HTML/JSON reports.
+[Interface preview](#interface-preview) · [Local setup](#deploy) · [Gitea connection](#connect-gitea) · [First review](#run-your-first-repository-review)
 
 ## Interface preview
 
-These screenshots show the deterministic browser-test fixture: fictional Alpha/Beta/Gamma repositories, not a private or live repository inventory.
+![RepoPulse dashboard showing repository coverage, a release blocker and the recommended next maintenance action](docs/screenshots/demo-portfolio.png)
 
-![Portfolio triage and recommended next action](docs/screenshots/demo-portfolio.png)
+*The dashboard brings scan coverage, readiness and recommended actions into one place.*
 
-![Repository explorer with catalog filters and scan status](docs/screenshots/demo-explorer.png)
+![RepoPulse Explorer showing the blocked repository after applying the readiness filter, with its score and scan status](docs/screenshots/demo-explorer.png)
+
+*The Explorer narrows the catalog by release readiness, scan state and other signals. Open a row to inspect the supporting findings.*
+
+Both views show the RepoPulse 1.6.0 interface running locally with a fictional repository catalog and deterministic browser-test data.
+
+## What RepoPulse tracks
+
+| Area | Evidence |
+| --- | --- |
+| Release readiness | Policy gates, visible score deductions and prioritized remediation with a suggested next step |
+| Repository health | Test and CI signals, dependency manifests, lockfiles, maintenance debt and redacted credential warnings |
+| Architecture | Language inventory, local import graph, churn and hotspots |
+| Change over time | Scan history by revision, finding deltas and standalone HTML or JSON reports |
+
+RepoPulse discovers repositories with a read-only Gitea connector, resolves revisions and queues scans in SQLite. An optional signed push webhook can trigger scans. Per-scan budgets show exactly where coverage is limited.
 
 ## Deploy
 
 ```bash
-git clone https://gitea.itworx.tech/Jens/RepoPulse-Public.git
-cd RepoPulse-Public
+git clone https://github.com/Jens-ITWorx/RepoPulse.git
+cd RepoPulse
 cp .env.example .env
 # Select the intended repository directory and configure your Gitea connector.
 docker compose up --build
@@ -63,7 +61,10 @@ When the server requires an operator token, open **Operator access** in the top 
 
 ## Run your first repository review
 
-Choose one repository from the Gitea catalog or an allowed local path, queue a scan and wait for its completion. Confirm the recorded revision and coverage limits, then open the highest-priority finding and inspect its location and rationale. Use subsequent scans to compare finding deltas after a change.
+1. **Choose a repository.** Open the Explorer and select a Gitea repository, or use an allowed local path.
+2. **Scan a revision.** Select **Scan now** and confirm the recorded commit and coverage when the job finishes.
+3. **Investigate a finding.** Open the highest-priority finding to see its file, rationale and suggested first action.
+4. **Compare after a fix.** Run another scan and use **History** to see which findings appeared or cleared.
 
 Resolve connector or acquisition failures before interpreting a stale report as the latest repository state. A clean scan means that no enabled heuristic reported a finding within the scan budget; it is not proof of security, correctness or deployment readiness.
 
@@ -89,10 +90,10 @@ npm --prefix frontend ci
 npm --prefix frontend run dev
 ```
 
-Run `python -m pytest`, `npm --prefix frontend test`, `npm --prefix frontend run typecheck` and `npm --prefix frontend run build`. The browser test fixture uses deterministic API responses; it is not a live production portfolio. See [architecture](docs/ARCHITECTURE.md) for implementation detail.
+Run `python -m pytest`, `npm --prefix frontend test`, `npm --prefix frontend run typecheck` and `npm --prefix frontend run build`. See [architecture](docs/ARCHITECTURE.md) for implementation detail.
 
 ## Source distribution and licensing
 
-This is the curated public source edition of RepoPulse 1.6.0. Reviewed updates flow from the private canonical repository after merges to `main`, without private history, repository inventories, runtime stores or internal CI/deployment workflows. Configure the generic deployment templates for your own environment.
+This is the curated public source edition of RepoPulse 1.6.0. The reviewed publication branch supplies code, documentation and generic deployment templates. Repository inventories and runtime data stay with the original installation.
 
 No project-wide license is included. Public visibility does not grant reuse or redistribution rights; obtain the owner's terms and review third-party dependencies before redistribution.
