@@ -22,6 +22,7 @@ from .gitea import GiteaClient
 from .icons import SAFE_REVISION as SAFE_ICON_REVISION
 from .icons import ProjectIconResolver
 from .jobs import ScanJobRunner
+from .login import LoginAccess
 from .models import (
     RepositoryDetail,
     RepositoryScanRequest,
@@ -43,6 +44,7 @@ from .store import MaintenanceModeError, QueueFullError, ScanStore
 VERSION = "1.6.0"
 store = ScanStore()
 SCAN_ROOT = os.getenv("REPOPULSE_SCAN_ROOT")
+login_access = LoginAccess.from_environment()
 
 
 def _positive_int_env(name: str, default: int) -> int:
@@ -164,6 +166,7 @@ def meta() -> dict[str, object]:
     return {
         "name": "RepoPulse",
         "version": VERSION,
+        "login_enabled": login_access is not None,
         "stage": "v1.6.0",
         "scan_root_restricted": bool(SCAN_ROOT),
         "scan_root": SCAN_ROOT,
@@ -546,6 +549,9 @@ class _FrontendStaticFiles(StaticFiles):
                 response.headers["Cache-Control"] = "no-cache"
         return response
 
+
+if login_access is not None:
+    login_access.install(app)
 
 static_dir = Path(os.getenv("REPOPULSE_STATIC_DIR", "/app/static"))
 if static_dir.is_dir():

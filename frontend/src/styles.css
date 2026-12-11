@@ -135,6 +135,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .shortcut-button:hover:not(:disabled) { border-color: #435064; color: var(--text-2); background: var(--surface-2); }
 .shortcut-button span { flex: 1; text-align: left; }
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-actions > form { display: flex; }
 
 /* ---------- Page layout ---------- */
 .page-content { display: grid; gap: 20px; width: 100%; max-width: 1480px; margin: 0 auto; padding: 26px 28px 56px; }
@@ -692,8 +693,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .app-header { gap: 8px; height: 52px; padding: 0 16px; }
   .mobile-brand { display: flex; padding: 0; }
   .shortcut-button { width: auto; flex: 1; }
-  .shortcut-button kbd, .sync-button span { display: none; }
-  .sync-button { width: 36px; padding: 0; }
+  .shortcut-button kbd, .sync-button span, .sign-out-button span { display: none; }
+  .sync-button, .sign-out-button { width: 36px; padding: 0; }
   .page-content { gap: 16px; padding: 18px 16px 32px; }
   .global-banner { margin: 14px 16px 0; }
   h1 { font-size: 21px; }

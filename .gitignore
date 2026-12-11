@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+*.egg-info/
 
 # Node
 node_modules/
@@ -16,7 +17,8 @@ playwright-report/
 *.db
 *.sqlite
 *.sqlite3
-data/*.bak
+data/
+backend/data/
 .env
 .env.*
 !.env.example
@@ -26,3 +28,12 @@ data/*.bak
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local editor and tooling state
+.claude/
+.codex/
+.agents/
+.cursor/
+.playwright-mcp/
+AGENTS.md
+CLAUDE.md

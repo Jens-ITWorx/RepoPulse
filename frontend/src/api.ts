@@ -236,6 +236,7 @@ export type RepositorySummary = {
 export type RepositoryDetail = RepositorySummary & { latest_scan: ScanReport | null }
 
 export type AppMeta = {
+  login_enabled?: boolean
   name: string
   version: string
   stage: string
@@ -349,6 +350,12 @@ let operatorToken = ''
 export function setOperatorToken(value: string) { operatorToken = value.trim() }
 export function hasOperatorToken() { return Boolean(operatorToken) }
 
+function signInAgain(response: Response, code?: string) {
+  if (response.status !== 401 || code !== 'session_required') return
+  const next = window.location.pathname + window.location.search + window.location.hash
+  window.location.replace(`/login?${new URLSearchParams({ next })}`)
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers)
   if (init?.body) headers.set('Content-Type', 'application/json')
@@ -356,10 +363,11 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   if (authenticatedWrite) headers.set('X-RepoPulse-Token', operatorToken)
   const response = await fetch(url, { ...init, headers, ...(authenticatedWrite && { redirect: 'error' }) })
   if (!response.ok) {
-    if (response.status === 401 && init?.method === 'POST') {
+    const payload = await response.json().catch(() => null)
+    signInAgain(response, payload?.code)
+    if (response.status === 401 && init?.method === 'POST' && payload?.code !== 'session_required') {
       throw new Error('Operator authorization is required. Enter your token in Operator access, then retry.')
     }
-    const payload = await response.json().catch(() => null)
     throw new Error(payload?.detail || `Request failed (${response.status})`)
   }
   return response.json() as Promise<T>
@@ -402,7 +410,11 @@ export const api = {
   trend: (path: string) => request<TrendPoint[]>(`/api/v1/trend?path=${encodeURIComponent(path)}&limit=50`),
   exportReport: async (scanId: string, format: 'html' | 'json') => {
     const response = await fetch(`/api/v1/scans/${encodeURIComponent(scanId)}/export?format=${format}`)
-    if (!response.ok) throw new Error(`Export failed (${response.status})`)
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null)
+      signInAgain(response, payload?.code)
+      throw new Error(payload?.detail || `Export failed (${response.status})`)
+    }
     return response.text()
   },
 }

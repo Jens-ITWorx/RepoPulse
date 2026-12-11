@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Sign in · RepoPulse</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/login.css">
+  </head>
+  <body>
+    <main class="splash">
+      <section class="intro" aria-labelledby="product-name">
+        <div class="brand">
+          <img src="/brand/repopulse-mark.svg" width="46" height="46" alt="">
+          <span id="product-name">RepoPulse</span>
+        </div>
+        <div class="intro-copy">
+          <p>Repository intelligence</p>
+          <h1>See what needs attention before you ship.</h1>
+          <p>Review release readiness, findings and scan history across your repositories.</p>
+        </div>
+      </section>
+      <section class="sign-in" aria-labelledby="form-title">
+        <div class="form-content">
+          <h2 id="form-title">Sign in</h2>
+          <p class="form-intro">Access your RepoPulse workspace.</p>
+          @@ERROR@@
+          <form action="/login" method="post">
+            <input type="hidden" name="next" value="@@NEXT@@">
+            <div class="field">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username"
+                     autocapitalize="none" spellcheck="false" maxlength="256" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password"
+                     maxlength="1024" required>
+            </div>
+            <button type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
